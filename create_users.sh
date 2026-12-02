@@ -3,7 +3,7 @@
 # This script creates multiple users based on an array of usernames.
 #
 # Username array
-usernames=("atanaka" "alee" "rpatel")
+usernames=("atanaka" "alee" "rpatel" "gemstone" "icecream" "bowl")
 
 # create the users by looping through the array
 for username in "${usernames[@]}"
@@ -12,4 +12,7 @@ do
 done
 
 echo "Successfully created users"
+
+
+
 
