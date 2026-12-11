@@ -17,7 +17,7 @@ if [[ ! -f $FILE ]]; then
 fi
 
 # TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
-
+cd ~/CourseFiles/Cybersecurity/documents
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
