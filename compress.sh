@@ -6,33 +6,40 @@
 # compression type.
 
 FILE=$1
+COMPRESSION=$2
 ARCHIVE=$FILE.tar
 ZIP=$FILE.zip
 HASH=$FILE.md5
-COMPRESSION=$2
+
+if [[ -z "$FILE" || -z "$COMPRESSION" ]]; then
+    echo "ERROR: usage: $0 FILE GZIP|XZ|BZIP2|ZIP|TAR"
+    exit 1
+fi
 
 if [[ ! -f $FILE ]]; then
     echo "ERROR: file does not exist: $FILE"
     exit 1
 fi
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
-md5sum frost.txt > frost md5
+if ! md5sum -- "$FILE" > "$HASH"; then
+    echo "ERROR: could not write MD5 hash: $HASH"
+    exit 1
+fi
 
 if [[ "$COMPRESSION" == GZIP ]]; then
-    # TODO: COMPRESS $FILE USING GZIP
+    gzip -- "$FILE"
 
 elif [[ "$COMPRESSION" == XZ ]]; then
-    # TODO: COMPRESS $FILE USING XZ
+    xz -- "$FILE"
 
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
-    # TODO: COMPRESS $FILE USING BZIP2
+    bzip2 -- "$FILE"
 
 elif [[ "$COMPRESSION" == ZIP ]]; then
-    # TODO: COMPRESS $FILE to $ZIP USING ZIP
+    zip -q "$ZIP" -- "$FILE"
 
 elif [[ "$COMPRESSION" == TAR ]]; then
-    # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
+    tar -czf "$ARCHIVE" -- "$FILE"
 
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
